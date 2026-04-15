@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>のみべチェッカー</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 名前選択モーダル -->
+    <div id="name-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>あなたの名前を選んでな！</h2>
+            <select id="name-select">
+                <option value="">-- 名前を選択 --</option>
+            </select>
+            <button id="name-submit" disabled>決定！</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><span class="beer">🍺</span> のみべチェッカー</h1>
+            <p class="date" id="today-date"></p>
+        </header>
+
+        <!-- サマリー -->
+        <section class="summary">
+            <div class="summary-card">
+                <div class="summary-label">平均のみべ</div>
+                <div class="summary-value" id="avg-nomibe">-</div>
+                <div class="summary-emoji" id="avg-emoji"></div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">投票数</div>
+                <div class="summary-value"><span id="vote-count">0</span><span class="total"> / 39</span></div>
+            </div>
+        </section>
+
+        <!-- 投票済みバナー（投票後に表示） -->
+        <section id="voted-banner" class="voted-banner hidden">
+            <span id="banner-emoji" class="banner-emoji"></span>
+            <div>
+                <span id="banner-name" class="banner-name"></span>
+                <span id="banner-label" class="banner-label"></span>
+            </div>
+        </section>
+
+        <!-- 分布（クリックで名前表示） -->
+        <section class="distribution" id="distribution"></section>
+
+        <!-- 自分の投票（未投票時のみ表示） -->
+        <section class="your-vote" id="vote-section">
+            <h2>あなたののみべは？ <span id="user-name-display" class="user-name"></span></h2>
+            <div class="vote-buttons">
+                <button class="vote-btn" data-level="1">
+                    <span class="vote-emoji">😴</span>
+                    <span class="vote-label">パス</span>
+                </button>
+                <button class="vote-btn" data-level="2">
+                    <span class="vote-emoji">😅</span>
+                    <span class="vote-label">微妙</span>
+                </button>
+                <button class="vote-btn" data-level="3">
+                    <span class="vote-emoji">🤔</span>
+                    <span class="vote-label">ふつう</span>
+                </button>
+                <button class="vote-btn" data-level="4">
+                    <span class="vote-emoji">🍻</span>
+                    <span class="vote-label">行きたい</span>
+                </button>
+                <button class="vote-btn" data-level="5">
+                    <span class="vote-emoji">🔥</span>
+                    <span class="vote-label">最高！</span>
+                </button>
+            </div>
+            <button id="submit-vote" class="submit-btn" disabled>投票する！</button>
+            <button id="change-name" class="change-name-btn">名前を変更</button>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+/* ========================================
+   のみべチェッカー - Style
+   ======================================== */
+
+:root {
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: rgba(255, 255, 255, 0.06);
+    --bg-card-hover: rgba(255, 255, 255, 0.1);
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0b0;
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.3);
+    --level-1: #6b7280;
+    --level-2: #60a5fa;
+    --level-3: #fbbf24;
+    --level-4: #f97316;
+    --level-5: #ef4444;
+    --border: rgba(255, 255, 255, 0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(239, 68, 68, 0.06) 0%, transparent 50%);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---- Container ---- */
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+/* ---- Header ---- */
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+
+.beer {
+    display: inline-block;
+    animation: wobble 2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(8deg); }
+    75% { transform: rotate(-8deg); }
+}
+
+.date {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+/* ---- Summary ---- */
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.summary-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+}
+
+.summary-value .total {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.summary-emoji {
+    font-size: 1.4rem;
+    margin-top: 4px;
+}
+
+/* ---- Voted Banner ---- */
+.voted-banner {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(239, 68, 68, 0.08));
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.banner-emoji {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+}
+
+.banner-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.banner-label {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ---- Distribution ---- */
+.distribution {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+}
+
+.dist-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 4px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+}
+
+.dist-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.dist-row:active {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dist-emoji {
+    font-size: 1.2rem;
+    width: 32px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.dist-bar-wrap {
+    flex: 1;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.dist-bar {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    min-width: 0;
+}
+
+.dist-bar[data-level="1"] { background: var(--level-1); }
+.dist-bar[data-level="2"] { background: var(--level-2); }
+.dist-bar[data-level="3"] { background: var(--level-3); }
+.dist-bar[data-level="4"] { background: var(--level-4); }
+.dist-bar[data-level="5"] { background: var(--level-5); }
+
+.dist-count {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.dist-toggle {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.dist-toggle.open {
+    transform: rotate(180deg);
+}
+
+/* 名前一覧（アコーディオン） */
+.dist-names {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 4px;
+}
+
+.dist-names.open {
+    max-height: 400px;
+    padding: 8px 4px 12px;
+}
+
+.dist-names-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-left: 42px;
+}
+
+.name-tag {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.name-tag.is-me {
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+}
+
+.dist-empty {
+    padding-left: 42px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+/* ---- Your Vote ---- */
+.your-vote {
+    margin-bottom: 28px;
+}
+
+.your-vote h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.user-name {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.vote-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.vote-btn {
+    flex: 1;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.vote-btn:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.vote-btn:active {
+    transform: translateY(0);
+}
+
+.vote-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.vote-emoji {
+    font-size: 1.6rem;
+}
+
+.vote-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.vote-btn.selected .vote-label {
+    color: var(--accent);
+}
+
+/* 投票ボタン */
+.submit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.submit-btn:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* 名前変更ボタン */
+.change-name-btn {
+    display: block;
+    margin: 14px auto 0;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.change-name-btn:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+/* ---- Modal ---- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    padding: 16px;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+}
+
+.modal-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.modal-content select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 16px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a0a0b0' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+
+.modal-content select:focus {
+    border-color: var(--accent);
+}
+
+.modal-content select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 8px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s;
+}
+
+.modal-content button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.modal-content button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+    .container {
+        padding: 16px 12px 40px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .summary {
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 14px 10px;
+    }
+
+    .summary-value {
+        font-size: 1.6rem;
+    }
+
+    .vote-buttons {
+        gap: 5px;
+    }
+
+    .vote-btn {
+        padding: 10px 2px;
+    }
+
+    .vote-emoji {
+        font-size: 1.3rem;
+    }
+
+    .vote-label {
+        font-size: 0.6rem;
+    }
+
+    .distribution {
+        padding: 14px;
+    }
+
+    .dist-row {
+        gap: 6px;
+        padding: 8px 2px;
+    }
+
+    .dist-names-inner {
+        padding-left: 38px;
+        gap: 5px;
+    }
+
+    .name-tag {
+        font-size: 0.72rem;
+        padding: 4px 10px;
+    }
+
+    .voted-banner {
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .banner-emoji {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .vote-btn {
+        padding: 8px 1px;
+        gap: 4px;
+    }
+
+    .vote-emoji {
+        font-size: 1.1rem;
+    }
+
+    .vote-label {
+        font-size: 0.55rem;
+    }
+}
